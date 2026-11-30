@@ -1,5 +1,7 @@
 # token-shrink
 
+[![CI](https://github.com/lumiocraft/lumio-token-shrink/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-token-shrink/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE) ![python](https://img.shields.io/badge/python-%3E%3D3.9-3776ab) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+
 Shrink command output before it reaches a language model. One pipe, less noise, the same information.
 
 An agent that runs `npm test` pays for every line it reads: the passing cases, the TAP diagnostics, the forty identical retry lines, the twelve stack frames that all say the same thing. Almost none of that changes what the agent should do next. `token-shrink` reads a command's output and keeps the part that matters.
@@ -41,7 +43,7 @@ ValueError: cannot parse config: missing port
 ## Install
 
 ```console
-$ pipx install token-shrink
+$ pipx install git+https://github.com/lumiocraft/lumio-token-shrink
 ```
 
 or run it straight from a checkout:
