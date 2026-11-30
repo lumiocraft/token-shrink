@@ -6,7 +6,7 @@ An agent that runs `npm test` pays for every line it reads: the passing cases, t
 
 ![token-shrink cutting a test log by 64%](docs/terminal.png)
 
-Real run, on this project's own dependency-free test suite:
+Real run, on the test output of a Node project (the test suite of [lumio-json-fixture](https://github.com/lumiocraft/lumio-json-fixture), run from its folder):
 
 ```console
 $ node --test test/*.test.js 2>&1 | wc -c
