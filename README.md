@@ -4,6 +4,8 @@ Shrink command output before it reaches a language model. One pipe, less noise, 
 
 An agent that runs `npm test` pays for every line it reads: the passing cases, the TAP diagnostics, the forty identical retry lines, the twelve stack frames that all say the same thing. Almost none of that changes what the agent should do next. `token-shrink` reads a command's output and keeps the part that matters.
 
+![token-shrink cutting a test log by 64%](docs/terminal.png)
+
 Real run, on this project's own dependency-free test suite:
 
 ```console
