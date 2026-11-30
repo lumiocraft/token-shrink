@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "token-shrink"
+version = "0.1.0"
+description = "Shrink command output before it reaches a language model: collapse repeats, drop passing test noise, trim stack frames."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Lumio" }]
+keywords = ["llm", "tokens", "logs", "cli", "devtools"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Environment :: Console",
+]
+
+[project.scripts]
+token-shrink = "token_shrink.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/botyoiu852/lumio-token-shrink"
+
+[tool.setuptools]
+packages = ["token_shrink"]

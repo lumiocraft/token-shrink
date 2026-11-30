@@ -1,0 +1,6 @@
+INFO start
+DEBUG cache hit
+DEBUG cache miss
+INFO working
+ERROR boom
+ERROR boom
