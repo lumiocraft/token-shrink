@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Re-captured docs/terminal.png: same real run of the tool over lumio-json-fixture's test suite. The output text is the real captured run, verbatim; the window frame around it (title bar, dots, colors) is a rendered terminal frame in the warm Lumio palette, not a photo of a screen.
+
 ## 0.1.0 - 2026-11-30
 
 First release.

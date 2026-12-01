@@ -44,7 +44,7 @@ class CliTest(unittest.TestCase):
 
     def test_version(self):
         result = run(["--version"])
-        self.assertIn("0.1.0", result.stdout)
+        self.assertIn("0.1.1", result.stdout)
 
     def test_bad_profile_exits_2(self):
         result = run(["--profile", "nonsense"], "")

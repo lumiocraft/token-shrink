@@ -33,7 +33,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-width", type=int, default=0, help="cut long lines to this many characters, keeping both ends")
     parser.add_argument("--max-lines", type=int, default=0, help="keep this many lines, head and tail, with a marker between")
     parser.add_argument("--stats", action="store_true", help="print byte and line counts to stderr")
-    parser.add_argument("--version", action="version", version="token-shrink 0.1.0")
+    parser.add_argument("--version", action="version", version="token-shrink 0.1.1")
     return parser
 
 
