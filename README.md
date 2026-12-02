@@ -10,7 +10,7 @@ An agent that runs `npm test` pays for every line it reads: the passing cases, t
 
 The screenshot above shows the real output of a real run, captured verbatim; the window frame around it (title bar, dots, colors) is a rendered terminal frame in the warm Lumio palette, not a photo of a screen.
 
-Real run, on the test output of a Node project (the test suite of [lumio-json-fixture](https://github.com/lumiocraft/lumio-json-fixture), run from its folder):
+Real run, on the test output of a Node project (the test suite of [json-fixture](https://github.com/lumiocraft/json-fixture), run from its folder):
 
 ```console
 $ node --test test/*.test.js 2>&1 | wc -c
