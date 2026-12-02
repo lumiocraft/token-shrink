@@ -21,7 +21,7 @@ classifiers = [
 token-shrink = "token_shrink.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/lumiocraft/lumio-token-shrink"
+Homepage = "https://github.com/lumiocraft/token-shrink"
 
 [tool.setuptools]
 packages = ["token_shrink"]

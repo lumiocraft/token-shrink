@@ -1,6 +1,6 @@
 # token-shrink
 
-[![CI](https://github.com/lumiocraft/lumio-token-shrink/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-token-shrink/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![python](https://img.shields.io/badge/python-%3E%3D3.9-2ea44f) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+[![CI](https://github.com/lumiocraft/token-shrink/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/token-shrink/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f)](LICENSE) ![python](https://img.shields.io/badge/python-%3E%3D3.9-2ea44f) ![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
 Shrink command output before it reaches a language model. One pipe, less noise, the same information.
 
@@ -45,7 +45,7 @@ ValueError: cannot parse config: missing port
 ## Install
 
 ```console
-$ pipx install git+https://github.com/lumiocraft/lumio-token-shrink
+$ pipx install git+https://github.com/lumiocraft/token-shrink
 ```
 
 or run it straight from a checkout:
