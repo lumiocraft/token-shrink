@@ -20,14 +20,14 @@ An agent that runs `npm test` pays for every line it reads: the passing cases, t
 
 The screenshots show the real output of real runs, drawn as plain text on a dark page.
 
-Real run, on the test output of a Node project (the test suite of [json-fixture](https://github.com/lumiocraft/json-fixture), run from its folder). The byte count moves by a few bytes between runs because the test timings change:
+Real run, on the test output of a Node project (the test suite of [json-fixture](https://github.com/lumiocraft/json-fixture), run from its folder). The counts move as that suite grows and the timings change:
 
 ```console
 $ node --test test/*.test.js 2>&1 | wc -c
-4655
+5213
 
 $ node --test test/*.test.js 2>&1 | token-shrink --profile tests --stats | head -8
-token-shrink: 184 -> 38 lines, 4655 -> 1680 bytes, 64% smaller
+token-shrink: 202 -> 41 lines, 5213 -> 1888 bytes, 64% smaller
 TAP version 13
 # Subtest: --help prints the usage and exits 0
 # Subtest: --version prints the version
@@ -103,7 +103,7 @@ Exit codes: `0` wrote the output, `2` the input file could not be read or the ar
 from token_shrink import shrink
 
 text, stats = shrink(log, profile="tests")
-print(stats)  # {'lines_in': 184, 'lines_out': 38, 'lines_dropped': 146, 'bytes_in': 4655, 'bytes_out': 1680}
+print(stats)  # {'lines_in': 202, 'lines_out': 41, 'lines_dropped': 161, 'bytes_in': 5213, 'bytes_out': 1888}
 ```
 
 ## Limits
