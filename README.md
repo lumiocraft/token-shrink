@@ -119,7 +119,7 @@ print(stats)  # {'lines_in': 184, 'lines_out': 38, 'lines_dropped': 146, 'bytes_
 $ python3 -m unittest discover -s test
 ```
 
-28 tests: ANSI stripping, every noise profile, repeat collapsing with the length rule, frame trimming across two tracebacks, line truncation, head/tail budgeting, the byte statistics and the CLI exit codes.
+35 tests: ANSI stripping, every noise profile, repeat collapsing with the length rule, frame trimming across two tracebacks, line truncation, head/tail budgeting, the byte statistics and the CLI exit codes.
 
 ## License
 
