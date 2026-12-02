@@ -17,6 +17,9 @@ PASS_PATTERNS = (
     re.compile(r"^\s*test .* \.\.\. ok\b"),
     re.compile(r"^\s*#\s*pass\s+\d+\s*$"),
     re.compile(r"^\s*\.+$"),
+    # pytest: "path::test_name PASSED [ 12%]" and the dot rows "tests/x.py ....  [ 50%]"
+    re.compile(r"^\S+::\S+.*\bPASSED\b(?:\s+\[\s*\d+%\])?\s*$"),
+    re.compile(r"^\S+\.py\s+[.sxX]+\s*(?:\[\s*\d+%\])?\s*$"),
     # TAP diagnostics: duration, type and the --- / ... fences around them
     re.compile(r"^\s*duration_ms:"),
     re.compile(r"^\s*type: '(?:test|suite)'\s*$"),
@@ -73,18 +76,32 @@ def drop_noise(lines: list[str], profile: str, keep_pass: bool = False) -> tuple
 
 
 def collapse_frames(lines: list[str], keep_frames: int = 3) -> list[str]:
-    """Keep the first frames of each traceback and summarise the rest."""
+    """Keep the first frames of each traceback and summarise the rest.
+
+    A Python frame is two lines: the File line and the indented source line
+    under it. The source line follows its frame, so it does not end the run.
+    """
     out: list[str] = []
     frames = 0
     hidden = 0
+    last_was_py_frame = False
+    last_kept = False
     for line in lines:
         if FRAME.match(line):
             frames += 1
-            if frames <= keep_frames:
+            last_kept = frames <= keep_frames
+            last_was_py_frame = line.lstrip().startswith("File ")
+            if last_kept:
                 out.append(line)
             else:
                 hidden += 1
             continue
+        if last_was_py_frame and line.startswith("    "):
+            last_was_py_frame = False
+            if last_kept:
+                out.append(line)
+            continue
+        last_was_py_frame = False
         if hidden:
             out.append(f"  ... {hidden} more frames")
             hidden = 0

@@ -49,6 +49,17 @@ class DropNoiseTest(unittest.TestCase):
         self.assertEqual(kept, ["not ok 2 - second", "FAIL suite"])
         self.assertEqual(dropped, 2)
 
+    def test_tests_profile_drops_pytest_passing_lines(self):
+        lines = [
+            "tests/test_a.py::test_one PASSED",
+            "tests/test_a.py::test_two PASSED                 [ 50%]",
+            "tests/test_a.py ..s.  [ 75%]",
+            "tests/test_a.py::test_bad FAILED",
+        ]
+        kept, dropped = drop_noise(lines, "tests")
+        self.assertEqual(kept, ["tests/test_a.py::test_bad FAILED"])
+        self.assertEqual(dropped, 3)
+
     def test_keep_pass_keeps_them(self):
         kept, dropped = drop_noise(["ok 1 - first"], "tests", keep_pass=True)
         self.assertEqual(kept, ["ok 1 - first"])
@@ -75,6 +86,17 @@ class CollapseFramesTest(unittest.TestCase):
         self.assertEqual(len([line for line in result if line.startswith("  File")]), 2)
         self.assertIn("  ... 4 more frames", result)
         self.assertEqual(result[-1], "ValueError: boom")
+
+    def test_python_source_lines_follow_their_frame(self):
+        lines = ["Traceback (most recent call last):"]
+        for i in range(4):
+            lines += [f'  File "f{i}.py", line {i}, in f{i}', f"    call_{i}()"]
+        lines += ["ValueError: boom"]
+        result = collapse_frames(lines, keep_frames=1)
+        self.assertEqual(
+            result,
+            ["Traceback (most recent call last):", '  File "f0.py", line 0, in f0', "    call_0()", "  ... 3 more frames", "ValueError: boom"],
+        )
 
     def test_zero_frames_keeps_none(self):
         lines = ['  File "a.py", line 1, in a', "Error: x"]
