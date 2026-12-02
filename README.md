@@ -6,9 +6,19 @@ Shrink command output before it reaches a language model. One pipe, less noise, 
 
 An agent that runs `npm test` pays for every line it reads: the passing cases, the TAP diagnostics, the forty identical retry lines, the twelve stack frames that all say the same thing. Almost none of that changes what the agent should do next. `token-shrink` reads a command's output and keeps the part that matters.
 
-![token-shrink cutting a test log by 64%](docs/terminal.png)
+**1. Input.** A pytest run: 40 tests, 39 pass, one fails, 58 lines.
 
-The screenshot above shows the real output of a real run, captured verbatim; the window frame around it (title bar, dots, colors) is a rendered terminal frame in the warm Lumio palette, not a photo of a screen.
+![Input: the raw pytest log](docs/1-input.png)
+
+**2. Run.** The passing lines go, the failure and its traceback stay.
+
+![Run: token-shrink --profile tests --stats](docs/2-run.png)
+
+**3. Result.** `--keep-frames 1` keeps one frame and counts the rest.
+
+![Result: shorter traceback](docs/3-result.png)
+
+The screenshots show the real output of real runs, drawn as plain text on a dark page.
 
 Real run, on the test output of a Node project (the test suite of [json-fixture](https://github.com/lumiocraft/json-fixture), run from its folder):
 
