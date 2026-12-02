@@ -124,3 +124,7 @@ $ python3 -m unittest discover -s test
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
