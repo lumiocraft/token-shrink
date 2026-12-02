@@ -60,6 +60,13 @@ class DropNoiseTest(unittest.TestCase):
         self.assertEqual(kept, ["tests/test_a.py::test_bad FAILED"])
         self.assertEqual(dropped, 3)
 
+    def test_real_text_that_starts_with_pass_or_ok_stays(self):
+        lines = ["PASS: expected 3 got 4", "ok: connection failed", "ok 3 - works", "PASS src/a.test.js (1.2 s)",
+                 "ok  \tgithub.com/x/y\t0.003s", "test_x (mod.Case) ... ok", "test a::b ... ok"]
+        kept, dropped = drop_noise(lines, "tests")
+        self.assertEqual(kept, ["PASS: expected 3 got 4", "ok: connection failed"])
+        self.assertEqual(dropped, 5)
+
     def test_keep_pass_keeps_them(self):
         kept, dropped = drop_noise(["ok 1 - first"], "tests", keep_pass=True)
         self.assertEqual(kept, ["ok 1 - first"])
@@ -176,3 +183,13 @@ class ShrinkTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LineSplittingTest(unittest.TestCase):
+    def test_progress_line_keeps_last_segment(self):
+        from token_shrink.shrink import split_lines
+        self.assertEqual(split_lines("a\r 10%\r 50%\r100%\nb\n"), ["100%", "b"])
+        self.assertEqual(split_lines("a\r\nb\r\n"), ["a", "b"])
+
+    def test_tiny_max_width_is_clamped(self):
+        self.assertEqual(truncate_long_lines(["abcdefgh"], 1), ["a…h"])

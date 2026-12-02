@@ -20,14 +20,14 @@ An agent that runs `npm test` pays for every line it reads: the passing cases, t
 
 The screenshots show the real output of real runs, drawn as plain text on a dark page.
 
-Real run, on the test output of a Node project (the test suite of [json-fixture](https://github.com/lumiocraft/json-fixture), run from its folder):
+Real run, on the test output of a Node project (the test suite of [json-fixture](https://github.com/lumiocraft/json-fixture), run from its folder). The byte count moves by a few bytes between runs because the test timings change:
 
 ```console
 $ node --test test/*.test.js 2>&1 | wc -c
-4652
+4655
 
 $ node --test test/*.test.js 2>&1 | token-shrink --profile tests --stats | head -8
-token-shrink: 184 -> 38 lines, 4652 -> 1680 bytes, 64% smaller
+token-shrink: 184 -> 38 lines, 4655 -> 1680 bytes, 64% smaller
 TAP version 13
 # Subtest: --help prints the usage and exits 0
 # Subtest: --version prints the version
@@ -92,7 +92,7 @@ Exit codes: `0` wrote the output, `2` the input file could not be read or the ar
 
 1. **Strips ANSI colour codes.** Escape sequences are bytes the model cannot use.
 2. **Drops noise for the profile.** Passing test lines, TAP diagnostics, `DEBUG` chatter.
-3. **Collapses repeats.** Three or more identical consecutive lines become one line with `(x3)`, but only when the annotation is shorter than the lines it replaces: repeating `ok` three times stays as it is.
+3. **Collapses repeats.** Two or more identical consecutive lines become one line with `(x3)`, but only when the annotation is shorter than the lines it replaces: repeating a short line like `ok` stays as it is.
 4. **Trims stack frames.** The first `--keep-frames` frames of each traceback survive, the rest become `... N more frames`.
 5. **Cuts long lines** in the middle, keeping both ends.
 6. **Budgets the whole output** with head and tail, when you ask for it.
@@ -103,7 +103,7 @@ Exit codes: `0` wrote the output, `2` the input file could not be read or the ar
 from token_shrink import shrink
 
 text, stats = shrink(log, profile="tests")
-print(stats)  # {'lines_in': 184, 'lines_out': 38, 'lines_dropped': 96, 'bytes_in': 4652, 'bytes_out': 1680}
+print(stats)  # {'lines_in': 184, 'lines_out': 38, 'lines_dropped': 146, 'bytes_in': 4655, 'bytes_out': 1680}
 ```
 
 ## Limits

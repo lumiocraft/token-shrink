@@ -13,8 +13,17 @@ import re
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 PASS_PATTERNS = (
-    re.compile(r"^\s*(?:ok|PASS|PASSED|✓|√|\.)\b"),
-    re.compile(r"^\s*test .* \.\.\. ok\b"),
+    # TAP: "ok 3 - name" or "ok 3". A bare "ok: something failed" is real text and stays.
+    re.compile(r"^\s*ok\s+\d+(?:\s+-\s.*)?$"),
+    # jest: "PASS path/to/file.test.js (1.2 s)". "PASS: expected 3 got 4" stays.
+    re.compile(r"^\s*PASS\s+[\w@./\\-]+(?:\s+\([\d.]+\s*m?s\))?\s*$"),
+    # go test: "ok  \tpkg\t0.003s" and "--- PASS: TestName (0.00s)"
+    re.compile(r"^ok\s+\S+\s+[\d.]+s(?:\s+\(cached\))?(?:\s+coverage:.*)?$"),
+    re.compile(r"^\s*--- PASS: "),
+    # mocha and jest check marks
+    re.compile(r"^\s*[✓√]\s"),
+    # rust ("test a::b ... ok") and unittest ("test_x (mod.Class) ... ok")
+    re.compile(r"^\s*\S.* \.\.\. ok\s*$"),
     re.compile(r"^\s*#\s*pass\s+\d+\s*$"),
     re.compile(r"^\s*\.+$"),
     # pytest: "path::test_name PASSED [ 12%]" and the dot rows "tests/x.py ....  [ 50%]"
@@ -34,6 +43,21 @@ NOISE_PATTERNS = (
 )
 
 FRAME = re.compile(r"^\s+(?:at\s|File \"|#\d+\s+0x)")
+
+
+def split_lines(text: str) -> list[str]:
+    """Split on newlines only. A carriage-return progress line keeps its last segment."""
+    text = text.replace("\r\n", "\n")
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    out = []
+    for line in lines:
+        if "\r" in line:
+            parts = [part for part in line.split("\r") if part]
+            line = parts[-1] if parts else ""
+        out.append(line)
+    return out
 
 
 def strip_ansi(text: str) -> str:
@@ -116,6 +140,7 @@ def truncate_long_lines(lines: list[str], max_width: int) -> list[str]:
     """Cut the middle out of a very long line, keeping both ends."""
     if not max_width:
         return lines
+    max_width = max(3, max_width)  # head, one ellipsis, tail
     out = []
     for line in lines:
         if len(line) <= max_width:
@@ -147,7 +172,7 @@ def shrink(
 ) -> tuple[str, dict[str, int]]:
     original = text
     text = strip_ansi(text)
-    lines = text.splitlines()
+    lines = split_lines(text)
     before = len(lines)
     lines, dropped = drop_noise(lines, profile, keep_pass)
     lines = collapse_repeats(lines)

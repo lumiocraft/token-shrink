@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from .shrink import shrink
@@ -33,12 +34,21 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-width", type=int, default=0, help="cut long lines to this many characters, keeping both ends")
     parser.add_argument("--max-lines", type=int, default=0, help="keep this many lines, head and tail, with a marker between")
     parser.add_argument("--stats", action="store_true", help="print byte and line counts to stderr")
-    parser.add_argument("--version", action="version", version="token-shrink 0.1.1")
+    parser.add_argument("--version", action="version", version="token-shrink 0.1.2")
     return parser
+
+
+def _use_utf8() -> None:
+    """Windows consoles default to a legacy code page; always read and write UTF-8."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure:
+            reconfigure(encoding="utf-8", errors="replace")
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    _use_utf8()
     try:
         if args.file and args.file != "-":
             with open(args.file, "r", encoding="utf-8", errors="replace") as handle:
@@ -57,7 +67,16 @@ def main(argv: list[str] | None = None) -> int:
         max_width=max(0, args.max_width),
         max_lines=max(0, args.max_lines),
     )
-    sys.stdout.write(result)
+    try:
+        sys.stdout.write(result)
+        sys.stdout.flush()
+    except BrokenPipeError:
+        # the reader (for example `head`) closed early: exit quietly, no traceback
+        try:
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        except (OSError, ValueError):
+            pass
+        return 0
     if args.stats:
         saved = stats["bytes_in"] - stats["bytes_out"]
         percent = (saved / stats["bytes_in"] * 100) if stats["bytes_in"] else 0.0

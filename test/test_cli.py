@@ -44,11 +44,31 @@ class CliTest(unittest.TestCase):
 
     def test_version(self):
         result = run(["--version"])
-        self.assertIn("0.1.1", result.stdout)
+        self.assertIn("0.1.2", result.stdout)
 
     def test_bad_profile_exits_2(self):
         result = run(["--profile", "nonsense"], "")
         self.assertEqual(result.returncode, 2)
+
+    def test_closed_pipe_exits_quietly(self):
+        big = "".join(f"line {i}\n" for i in range(200000))
+        proc = subprocess.Popen(
+            [sys.executable, str(BINARY), "--max-lines", "0"],
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+        )
+        proc.stdout.close()
+        try:
+            _, err = proc.communicate(big, timeout=60)
+        except BrokenPipeError:
+            err = proc.stderr.read()
+        self.assertNotIn("Traceback", err)
+
+    def test_utf8_output(self):
+        result = subprocess.run(
+            [sys.executable, str(BINARY), "--max-width", "3"],
+            input="abcdefgh".encode(), capture_output=True, timeout=60,
+        )
+        self.assertEqual(result.stdout.decode("utf-8"), "a…h")
 
 
 if __name__ == "__main__":
