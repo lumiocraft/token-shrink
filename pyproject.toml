@@ -9,7 +9,7 @@ description = "Shrink command output before it reaches a language model: collaps
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }
-authors = [{ name = "Lumio" }]
+authors = [{ name = "Lumiocraft" }]
 keywords = ["llm", "tokens", "logs", "cli", "devtools"]
 classifiers = [
   "Programming Language :: Python :: 3",
