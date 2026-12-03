@@ -52,6 +52,22 @@ Traceback (most recent call last):
 ValueError: cannot parse config: missing port
 ```
 
+## Start here
+
+1. Install it:
+
+   ```sh
+   pipx install git+https://github.com/lumiocraft/token-shrink
+   ```
+
+2. Pipe a command through it:
+
+   ```sh
+   npm test 2>&1 | token-shrink
+   ```
+
+3. What reaches the model is the part that matters: failures, counts and the lines around them. `--profile tests`, `--profile logs` and `--stats` are in [Usage](#usage).
+
 ## Install
 
 ```console
